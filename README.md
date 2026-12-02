@@ -1,0 +1,27 @@
+# Elizalde 猜想 6.2
+
+将一条 Dyck 路径沿中线对折，用 $s$ 标记左右两半重合的步数，用 $z$ 标记半长。Sergi Elizalde 问，这个生成函数 $D(s,z)$ 是否满足一个五阶线性微分方程，同时在 $\mathbb Q(s,z)$ 上非代数。这个公开仓库收录两项结论的完整 Lean 证明。[原论文第 6 节](https://arxiv.org/html/2002.12874#S6) · [Left to Solve 题目](https://lefttosolve.com/p/arxiv-2002.12874)
+
+**在 Lean 4.33.1 中，`Elizalde.solution` 已通过原题的完整类型检查。** 证明给出六个多项式 $a_i(s,z)$，其中 $a_5\ne0$、每个 $a_i$ 关于 $z$ 的次数至多为 27，并证明
+
+$$
+\sum_{i=0}^5 a_i(s,z)\,\partial_z^iD(s,z)=0.
+$$
+
+同一个定理还证明 $D(s,z)$ 不满足任何非零多项式代数关系。最终定理的公理审计只列出 `propext`、`Classical.choice` 和 `Quot.sound`。[最终定理](proof/ElizaldeSolution.lean) · [原题两项结论及次数界](proof/FinalStatement.lean) · [核验记录](proof/lean-check.md)
+
+## 证明从哪里读
+
+1. 将对折后的路径写成两条终点相同的非负步行，用反对称性得到原题生成函数的形式围道积分。[数学推导](proof/period.md) · [积分与原题相等](proof/OfficialPeriod.lean)
+2. 将积分分成有理项、两个单根式项和一个椭圆积分。留数计算处理前三项，最后一项在五阶算子作用下成为全导数，积分为零。[完整分解](proof/IntegralCharacters.lean) · [椭圆积分方程](proof/EllipticIntegral.lean) · [回到原生成函数](proof/ConclusionAssembly.lean)
+3. 计算一条标记对称边的一阶矩，在临界点得到与代数函数不相容的增长，从而排除代数关系。[一阶矩](proof/first-moment.md) · [非代数性](proof/Nonalgebraic.lean)
+
+候选五阶算子的系数以及将临界增长转化为非代数性的排除引理来自 Romechenko 的归约。这里保留其贡献署名。SRestia 的 AI 辅助研究项目给出了相应的全指标微分恒等式、临界增长证明和原题的完整形式化。[Romechenko 的 PR #157354](https://github.com/lefttosolve2/open-math-agents/pull/157354) · [研究版初次发布的固定提交](https://github.com/SRestia/open-math-notes/commit/1a5314d576b815b7e25e7c680ea1da998724cfcd)
+
+## 从源码复算
+
+工具链为 Lean 4.33.1，Mathlib 固定在 `0df444a360eaa60ab8c11dca51a86af692955474`，formal-conjectures 固定在 `9097e2f90e66d2f6244209cb1c07f7120d17ec53`。Python 数据生成器使用 python-flint。先按说明生成并验证椭圆证书，再运行原题检查脚本。在两个阶段使用同一套 Lean 和 Mathlib。[椭圆证书构建命令](proof/README-elliptic.md) · [原题检查命令、上游源文件及其 Git 哈希](proof/lean-check.md)
+
+## English
+
+This repository contains a kernel-checked Lean proof of both parts of Sergi Elizalde's Conjecture 6.2 on the symmetry of Dyck paths. The bivariate generating function is nonalgebraic and satisfies a fifth-order differential equation whose polynomial coefficients have degree at most 27 in the series variable. The modular proof is available here. Left to Solve records its independent submission and credit on the problem page. [Lean theorem](proof/ElizaldeSolution.lean) · [Reproduction instructions](proof/lean-check.md) · [Platform record](https://lefttosolve.com/p/arxiv-2002.12874)
