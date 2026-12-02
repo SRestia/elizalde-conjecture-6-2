@@ -50,20 +50,20 @@ private theorem halve (n e : ℕ) (he : e≤1) (f : ℕ → ℕ → ℚ)
   have sub : (antidiagonal n).image g ⊆ antidiagonal (2*n+e) := by
     intro p h
     obtain ⟨⟨a,b⟩,hab,rfl⟩ := Finset.mem_image.mp h
-    have hh : a+b=n := Finset.mem_antidiagonal.mp hab
-    apply Finset.mem_antidiagonal.mpr
+    have hh : a+b=n := Finset.HasAntidiagonal.mem_antidiagonal.mp hab
+    apply Finset.HasAntidiagonal.mem_antidiagonal.mpr
     dsimp [g]
     omega
   calc _ = ∑ p ∈ (antidiagonal n).image g, f p.1 p.2 := by
          symm
          apply Finset.sum_subset sub
          rintro ⟨a,b⟩ hh hn
-         have hab : a+b=2*n+e := Finset.mem_antidiagonal.mp hh
+         have hab : a+b=2*n+e := Finset.HasAntidiagonal.mem_antidiagonal.mp hh
          by_cases hb : b%2=0
          · exfalso
            apply hn
            apply Finset.mem_image.mpr
-           refine ⟨(a/2,b/2), Finset.mem_antidiagonal.mpr (by change a/2+b/2=n; omega), ?_⟩
+           refine ⟨(a/2,b/2), Finset.HasAntidiagonal.mem_antidiagonal.mpr (by change a/2+b/2=n; omega), ?_⟩
            dsimp [g]
            congr 1 <;> omega
          · rw [show b=2*(b/2)+1 by omega]
@@ -102,7 +102,7 @@ theorem moment_odd {D : ℕ → Polynomial ℚ} (hd : Identity D) (t : ℕ) :
       (((2*t).choose (2*p.1) : ℚ)*jet (kernel (2*p.1) (2*p.2))) =
        4*((((2*t).choose (2*p.1) :ℚ)*((2*p.1).choose p.1:ℚ)*
           ((2*p.2).choose p.2:ℚ)*(t+1:ℚ)/(p.2+1:ℚ))) := by
-    have ht : p.1+p.2=t := Finset.mem_antidiagonal.mp hp
+    have ht : p.1+p.2=t := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
     rw [← ht, jet_even, B_eval_even, B_eval_odd, A_derivative_even, cat_frac]
     push_cast
     simp only [Nat.centralBinom_eq_two_mul_choose]
@@ -143,7 +143,7 @@ theorem moment_even_succ {D : ℕ → Polynomial ℚ} (hd : Identity D) (u : ℕ
   have pair := halve u 1 (by decide)
     (fun i j => ((2*u+1).choose i:ℚ)*jet (kernel i j)) (by intro i j; simp [jet_odd])
   rw [pair, show 2*u+1+1=2*(u+1) by omega] at h
-  rw [Finset.sum_congr rfl (fun p hp => even_weight u p.1 p.2 (Finset.mem_antidiagonal.mp hp)),
+  rw [Finset.sum_congr rfl (fun p hp => even_weight u p.1 p.2 (Finset.HasAntidiagonal.mem_antidiagonal.mp hp)),
     ← Finset.mul_sum, SeparationSums.even_sum] at h
   have hr : ((u:ℚ)+1)*(u+1).centralBinom = 2*(2*(u:ℚ)+1)*u.centralBinom := by
     exact_mod_cast Nat.succ_mul_centralBinom_succ u

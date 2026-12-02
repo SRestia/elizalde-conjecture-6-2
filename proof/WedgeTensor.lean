@@ -109,7 +109,7 @@ private theorem weighted_swap (n : ℕ) (f : ℕ → ℕ → R) :
   rw [← hs]
   apply Finset.sum_congr rfl
   intro p hp
-  have h : n=p.1+p.2 := (Finset.mem_antidiagonal.mp hp).symm
+  have h : n=p.1+p.2 := (Finset.HasAntidiagonal.mem_antidiagonal.mp hp).symm
   simp [Prod.swap, Nat.choose_symm_of_eq_add h]
 
 /-- The double-step polynomial identity used by the first-moment calculation. -/

@@ -1,0 +1,9 @@
+*.lean text eol=lf
+*.py text eol=lf
+*.tsv text eol=lf
+*.md text eol=lf
+/submission/proofs/*.lean text eol=lf
+/submission/upstream/*.lean text eol=lf
+/submission/verification.json text eol=lf
+/submission/verdict.json -text whitespace=cr-at-eol
+/submission/receipt.json -text whitespace=cr-at-eol

@@ -1,0 +1,30 @@
+{
+  "problem": "arxiv-2002.12874",
+  "theorem": "OMA.solution",
+  "claimed_type": "type_of% @OMA.S_arxiv_2002_12874.main",
+  "proof_file": "proofs/arxiv-2002.12874.lean",
+  "bytes": 504374,
+  "sha256": "4b97052a194599f1c6cf3d59c09c3ba20bb9b47d27d543d75082829593d3e3f8",
+  "proof_git_blob": "096571362d481f4422283cd9e74e465a9a447101",
+  "statement_git_blob": "be9a8396ab57fbc72fb551302fb71d5aaf750704",
+  "checker_repository_commit": "f87f3992330a1139b9ed3b6cf54edef9e1939485",
+  "checker_git_blobs": {
+    "tools/check.sh": "9388ae4d306e65d3bd48e89a6a1e17bc8a8da916",
+    "tools/lint.py": "e4c9765c06bf5de2caecb236364bc6a171671348",
+    "data/catalog.json": "a9ce8999fa8f93813d0477e74a15f82f63133996"
+  },
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "4.33.1",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "checker_exit_code": 0,
+  "verdict_file": "verdict.json",
+  "verdict_sha256": "d8a2ae65755168d1f56484b6b24f4dfdc8fb475d69f2b0f07fcc3f1ad20f08b5",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checker_wall_seconds": 176.33,
+  "maximum_resident_set_kib": 6993196
+}

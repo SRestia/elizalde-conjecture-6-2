@@ -26,6 +26,8 @@ $$
 tools/oma.sh check arxiv-2002.12874
 ~~~
 
+用 Python 标准库可以从本仓库的 95 个模块重建这个文件，并与通过检查的版本逐字节比对。[紧凑版重建说明](submission/REBUILD.md) · [检查器原始裁定](submission/verdict.json) · [核验收据](submission/receipt.json)
+
 ## 从源码复算
 
 工具链为 Lean 4.33.1，Mathlib 固定在 `0df444a360eaa60ab8c11dca51a86af692955474`，formal-conjectures 固定在 `9097e2f90e66d2f6244209cb1c07f7120d17ec53`。Python 数据生成器使用 python-flint。先按说明生成并验证椭圆证书，再运行原题检查脚本。在两个阶段使用同一套 Lean 和 Mathlib。[椭圆证书构建命令](proof/README-elliptic.md) · [原题检查命令、上游源文件及其 Git 哈希](proof/lean-check.md)
@@ -33,3 +35,5 @@ tools/oma.sh check arxiv-2002.12874
 ## English
 
 This repository contains a kernel-checked Lean proof of both parts of Sergi Elizalde's Conjecture 6.2 on the symmetry of Dyck paths. The bivariate generating function is nonalgebraic and satisfies a fifth-order differential equation whose polynomial coefficients have degree at most 27 in the series variable. The modular proof is available here. Left to Solve records its independent submission and credit on the problem page. [Lean theorem](proof/ElizaldeSolution.lean) · [Reproduction instructions](proof/lean-check.md) · [Platform record](https://lefttosolve.com/p/arxiv-2002.12874)
+
+Run `python submission/rebuild.py` to reproduce the exact single-file proof offline. [Compact proof sources and checker receipt](submission/REBUILD.md)

@@ -47,7 +47,7 @@ theorem odd_sum (t : ℕ) :
   rw [hv, Nat.cast_sum, Finset.mul_sum]
   apply Finset.sum_congr rfl
   rintro ⟨a,b⟩ hab
-  have hh : a+b=t := Finset.mem_antidiagonal.mp hab
+  have hh : a+b=t := Finset.HasAntidiagonal.mem_antidiagonal.mp hab
   subst t
   push_cast
   rw [paired_binomials, ← next_row a b, ← Nat.choose_symm_add (a := a) (b := b)]
@@ -65,7 +65,7 @@ theorem even_sum (u : ℕ) :
   rw [hv, Nat.cast_sum, Finset.sum_div]
   apply Finset.sum_congr rfl
   rintro ⟨a,b⟩ hab
-  have hh : a+b=u := Finset.mem_antidiagonal.mp hab
+  have hh : a+b=u := Finset.HasAntidiagonal.mem_antidiagonal.mp hab
   subst u
   push_cast
   have hn := next_row b a

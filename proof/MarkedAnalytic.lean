@@ -37,7 +37,7 @@ private theorem value_mul {z a b : ℝ} {F G : PowerSeries ℝ}
   rw [PowerSeries.coeff_mul, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro p hp
-  rw [← Finset.mem_antidiagonal.mp hp, pow_add]
+  rw [← Finset.HasAntidiagonal.mem_antidiagonal.mp hp, pow_add]
   dsimp [f, g]
   ring
 
