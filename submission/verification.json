@@ -1,0 +1,17 @@
+{
+  "file": "proofs/arxiv-2002.12874.lean",
+  "problem": "arxiv-2002.12874",
+  "theorem": "OMA.solution",
+  "target": "type_of% @OMA.S_arxiv_2002_12874.main",
+  "prerequisite": "statements/arxiv-2002.12874.lean",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "checker": "Left to Solve tools/check.sh, local Linux run",
+  "proof_sha256": "4b97052a194599f1c6cf3d59c09c3ba20bb9b47d27d543d75082829593d3e3f8",
+  "proof_bytes": 504374,
+  "elapsed_seconds": 176.33,
+  "peak_rss_kib": 6993196,
+  "lean_version": "4.33.1",
+  "statement_git_blob": "be9a8396ab57fbc72fb551302fb71d5aaf750704",
+  "axiom_report": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

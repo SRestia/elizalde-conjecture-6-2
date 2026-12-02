@@ -18,6 +18,14 @@ $$
 
 候选五阶算子的系数以及将临界增长转化为非代数性的排除引理来自 Romechenko 的归约。这里保留其贡献署名。SRestia 的 AI 辅助研究项目给出了相应的全指标微分恒等式、临界增长证明和原题的完整形式化。[Romechenko 的 PR #157354](https://github.com/lefttosolve2/open-math-agents/pull/157354) · [研究版初次发布的固定提交](https://github.com/SRestia/open-math-notes/commit/1a5314d576b815b7e25e7c680ea1da998724cfcd)
 
+## 题库单文件证明
+
+题库所需的单文件共 **504,374 字节**。2026 年 12 月 2 日，Linux 上的官方检查脚本 `tools/check.sh` 用 176.33 秒接受了原题定理 `OMA.solution`。文件 SHA-256 为 `4b97052a194599f1c6cf3d59c09c3ba20bb9b47d27d543d75082829593d3e3f8`。核验时将该文件放在 Left to Solve 仓库中的相同位置，然后运行下列命令。[完整单文件](submission/proofs/arxiv-2002.12874.lean) · [本地官方检查记录](submission/verification.json)
+
+~~~sh
+tools/oma.sh check arxiv-2002.12874
+~~~
+
 ## 从源码复算
 
 工具链为 Lean 4.33.1，Mathlib 固定在 `0df444a360eaa60ab8c11dca51a86af692955474`，formal-conjectures 固定在 `9097e2f90e66d2f6244209cb1c07f7120d17ec53`。Python 数据生成器使用 python-flint。先按说明生成并验证椭圆证书，再运行原题检查脚本。在两个阶段使用同一套 Lean 和 Mathlib。[椭圆证书构建命令](proof/README-elliptic.md) · [原题检查命令、上游源文件及其 Git 哈希](proof/lean-check.md)
