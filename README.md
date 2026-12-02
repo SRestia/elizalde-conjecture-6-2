@@ -16,9 +16,16 @@ $$
 2. 将积分分成有理项、两个单根式项和一个椭圆积分。留数计算处理前三项，最后一项在五阶算子作用下成为全导数，积分为零。[完整分解](proof/IntegralCharacters.lean) · [椭圆积分方程](proof/EllipticIntegral.lean) · [回到原生成函数](proof/ConclusionAssembly.lean)
 3. 计算一条标记对称边的一阶矩，在临界点得到与代数函数不相容的增长，从而排除代数关系。[一阶矩](proof/first-moment.md) · [非代数性](proof/Nonalgebraic.lean)
 
-候选五阶算子的系数以及将临界增长转化为非代数性的排除引理来自 Romechenko 的归约。这里保留其贡献署名。SRestia 的 AI 辅助研究项目给出了相应的全指标微分恒等式、临界增长证明和原题的完整形式化。[Romechenko 的 PR #157354](https://github.com/lefttosolve2/open-math-agents/pull/157354) · [研究版初次发布的固定提交](https://github.com/SRestia/open-math-notes/commit/1a5314d576b815b7e25e7c680ea1da998724cfcd)
+Elizalde 在原论文中写明，促成五阶、次数 27 这一猜想的计算来自 Alin Bostan（2019 年 7 月私人通信）。本证明使用的显式算子系数，以及将临界增长转化为非代数性的排除引理，来自 Romechenko 的归约。SRestia 的 AI 辅助研究项目证明了这个算子消去原生成函数，证明了所需的临界增长，并形式化了原题的两项结论。[原论文第 6 节](https://arxiv.org/html/2002.12874#S6) · [Romechenko 的 PR #157354](https://github.com/lefttosolve2/open-math-agents/pull/157354) · [研究版初次发布的固定提交](https://github.com/SRestia/open-math-notes/commit/1a5314d576b815b7e25e7c680ea1da998724cfcd)
+
+### 已有结果与优先权
+
+2018 年，Emeric Deutsch 已登记这个统计量的互补三角表；逐行反序得到 Elizalde 的对称步数表。Alois P. Heinz 给出了精确枚举递推。Václav Kotesovec 同年记录的渐近预报已经体现出第一矩的常数 $2/\pi$。本项目给出了该第一矩渐近的严格证明，并用它推出原题的非代数性。[Deutsch 的三角表及 Heinz 的递推](https://oeis.org/A298645/internal) · [第一矩的早期记录](https://oeis.org/A298646/internal) · [Elizalde 的系数表](https://oeis.org/A341445)
+
+恰有一条对称边的路径数也有一条 2018 年的渐近预报。如果这一预报有独立证明，它已足以推出非代数性。至 2026 年 12 月 2 日，我们在核查的原始条目、论文和引用链中，尚未找到该渐近式的公开推导，也未找到此前证明完整双变量猜想的文献。优先权判断仍取决于进一步的文献证据。[特殊列记录](https://oeis.org/A298647/internal) · [原论文引用索引](https://openalex.org/W3008229461)
 
 ## 题库单文件证明
+
 
 题库所需的单文件共 **504,374 字节**。2026 年 12 月 2 日，Linux 上的官方检查脚本 `tools/check.sh` 用 176.33 秒接受了原题定理 `OMA.solution`。文件 SHA-256 为 `4b97052a194599f1c6cf3d59c09c3ba20bb9b47d27d543d75082829593d3e3f8`。核验时将该文件放在 Left to Solve 仓库中的相同位置，然后运行下列命令。[完整单文件](submission/proofs/arxiv-2002.12874.lean) · [本地官方检查记录](submission/verification.json)
 
