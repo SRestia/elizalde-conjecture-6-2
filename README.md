@@ -41,6 +41,6 @@ tools/oma.sh check arxiv-2002.12874
 
 ## English
 
-This repository contains a kernel-checked Lean proof of both parts of Sergi Elizalde's Conjecture 6.2 on the symmetry of Dyck paths. The bivariate generating function is nonalgebraic and satisfies a fifth-order differential equation whose polynomial coefficients have degree at most 27 in the series variable. The modular proof is available here. Left to Solve records its independent submission and credit on the problem page. [Lean theorem](proof/ElizaldeSolution.lean) · [Reproduction instructions](proof/lean-check.md) · [Platform record](https://lefttosolve.com/p/arxiv-2002.12874)
+This repository contains a kernel-checked Lean proof of both parts of Sergi Elizalde's Conjecture 6.2 on the symmetry of Dyck paths. The bivariate generating function is nonalgebraic and satisfies a fifth-order differential equation whose polynomial coefficients have degree at most 27 in the series variable. The upstream checker accepted the single-file proof in a local Linux run. SRestia submitted that proof in PR #184362, which was open on 4 December 2026. [Lean theorem](proof/ElizaldeSolution.lean) · [Reproduction instructions](proof/lean-check.md) · [Upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/184362)
 
 Run `python submission/rebuild.py` to reproduce the exact single-file proof offline. [Compact proof sources and checker receipt](submission/REBUILD.md)
