@@ -16,7 +16,7 @@ $$
 2. 将积分分成有理项、两个单根式项和一个椭圆积分。留数计算处理前三项，最后一项在五阶算子作用下成为全导数，积分为零。[完整分解](proof/IntegralCharacters.lean) · [椭圆积分方程](proof/EllipticIntegral.lean) · [回到原生成函数](proof/ConclusionAssembly.lean)
 3. 计算一条标记对称边的一阶矩，在临界点得到与代数函数不相容的增长，从而排除代数关系。[一阶矩](proof/first-moment.md) · [非代数性](proof/Nonalgebraic.lean)
 
-Elizalde 在原论文中写明，促成五阶、次数 27 这一猜想的计算来自 Alin Bostan（2019 年 7 月私人通信）。本证明使用的显式算子系数，以及将临界增长转化为非代数性的排除引理，来自 Romechenko 的归约。SRestia 的 AI 辅助研究项目证明了这个算子消去原生成函数，证明了所需的临界增长，并形式化了原题的两项结论。[原论文第 6 节](https://arxiv.org/html/2002.12874#S6) · [Romechenko 的 PR #157354](https://github.com/lefttosolve2/open-math-agents/pull/157354) · [研究版初次发布的固定提交](https://github.com/SRestia/open-math-notes/commit/1a5314d576b815b7e25e7c680ea1da998724cfcd)
+Elizalde 在原论文中写明，促成五阶、次数 27 这一猜想的计算来自 Alin Bostan（2019 年 7 月私人通信）。本证明使用的显式算子系数，以及将临界增长转化为非代数性的排除引理，来自 Romechenko 的归约。SRestia 的 AI 辅助研究项目证明了这个算子消去原生成函数，证明了所需的临界增长，并形式化了原题的两项结论。[原论文第 6 节](https://arxiv.org/html/2002.12874#S6) · [Romechenko 的 PR #157354](https://github.com/lefttosolve2/open-math-agents/pull/157354) · [独立公开仓库的初始证明提交](https://github.com/SRestia/elizalde-conjecture-6-2/commit/30719632facdcad45edfaf3306acc50c1a385025)
 
 ### 已有结果与优先权
 
