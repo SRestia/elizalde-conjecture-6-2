@@ -2,6 +2,8 @@
 
 将一条 Dyck 路径沿中线对折，用 $s$ 标记左右两半重合的步数，用 $z$ 标记半长。Sergi Elizalde 问，这个生成函数 $D(s,z)$ 是否满足一个五阶线性微分方程，同时在 $\mathbb Q(s,z)$ 上非代数。这个公开仓库收录两项结论的完整 Lean 证明。[原论文第 6 节](https://arxiv.org/html/2002.12874#S6) · [Left to Solve 题目](https://lefttosolve.com/p/arxiv-2002.12874)
 
+> **项目难度 · v1　52/120 · 3-medium**　沿用原评，未纳入[本轮 v2 重评](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md)。
+
 **在 Lean 4.33.1 中，`Elizalde.solution` 已通过原题的完整类型检查。** 证明给出六个多项式 $a_i(s,z)$，其中 $a_5\ne0$、每个 $a_i$ 关于 $z$ 的次数至多为 27，并证明
 
 $$
@@ -46,6 +48,10 @@ This repository contains a kernel-checked Lean proof of both parts of Sergi Eliz
 Run `python submission/rebuild.py` to reproduce the exact single-file proof offline. [Compact proof sources and checker receipt](submission/REBUILD.md)
 
 ## 本项目中的难度评级
+
+### v1 原始评级与分档
+
+第三、四层仍沿用 v1。本题没有 [v2 评分卡](https://github.com/SRestia/ai-for-math-research/blob/main/catalog/scores-v2.md)。
 
 在我们的项目中，这道题评为 **52/120，第 3-medium 层**。它是尺子的校准点之一。
 
